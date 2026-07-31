@@ -1,7 +1,9 @@
 #include "console.hpp"
 
-int main()
+int main(int argc, char* argv[])
 {
-        consoleLoop();
-        return 0;
+    (void)argc;
+    (void)argv;
+    consoleLoop();
+    return 0;
 }
