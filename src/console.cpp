@@ -41,11 +41,11 @@ AppState handleSystemCommand(const std::string& command)
 void consoleLoop()
 {
     InputBuffer inputBuffer;
-    AppState state = AppState::RUNNING;
 
-    while (state == AppState::RUNNING)
+    while (true)
     {
         std::cout << "ironhold> ";
+
         std::string input;
         std::getline(std::cin, input);
 
@@ -53,13 +53,14 @@ void consoleLoop()
         std::string command = inputBuffer.getInput();
 
         if (command.empty())
-        {
             continue;
-        }
 
         if (command[0] == '.')
         {
-            state = handleSystemCommand(command);
+            AppState state = handleSystemCommand(command);
+
+            if (state == AppState::EXIT)
+                break;
         }
         else
         {
