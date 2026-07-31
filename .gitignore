@@ -1,0 +1,9 @@
+# Ignore binary files
+chronicle
+
+# Ignore object files
+obj/
+
+# Ignore temporary files
+*.tmp
+*.swp
