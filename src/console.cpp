@@ -1,5 +1,8 @@
 #include "console.hpp"
 #include "input_buffer.hpp"
+#include "command.hpp"
+#include "world_state.hpp"
+#include "executor.hpp"
 #include <iostream>
 #include <string>
 
@@ -41,13 +44,15 @@ AppState handleSystemCommand(const std::string& command)
 void consoleLoop()
 {
     InputBuffer inputBuffer;
+    WorldState worldState;
 
     while (true)
     {
         std::cout << "ironhold> ";
 
         std::string input;
-        std::getline(std::cin, input);
+        if (!std::getline(std::cin, input))
+            break;
 
         inputBuffer.setInput(input);
         std::string command = inputBuffer.getInput();
@@ -64,7 +69,16 @@ void consoleLoop()
         }
         else
         {
-            std::cout << "[World command queued: " << command << "]\n";
+            Command cmd;
+            ParseResult parseRes = parseCommand(command, cmd);
+            if (parseRes.status == ParseStatus::SUCCESS)
+            {
+                executeCommand(cmd, worldState);
+            }
+            else
+            {
+                std::cout << parseRes.errorMessage << "\n";
+            }
         }
     }
 }
